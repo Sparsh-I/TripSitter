@@ -284,7 +284,7 @@ export async function getPhotosByLeg(tripId: string): Promise<Record<string, Leg
     const { data: rows, error } = await supabase
         .from("trip_photos")
         .select("id, leg_id, path")
-        .eq("tripId", tripId)
+        .eq("trip_id", tripId)
         .order("created_at");
     if (error) throw error;
     if (rows.length === 0) return {};

@@ -205,7 +205,7 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd,
 
                 <div>
                     <h3 className="text-left pb-3">Files</h3>
-                    <input
+                    {/* <input
                         ref={fileRef}
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
@@ -215,10 +215,10 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd,
                             onUploadPhotos(Array.from(e.target.files ?? []));
                             e.target.value = "";
                         }}
-                    />
+                    /> */}
                     <button 
                         className="flex flex-col justify-center gap-3 items-center w-35 h-35 bg-gray-200 hover:bg-gray-300"
-                        onClick={() => fileRef.current?.click()}
+                        // onClick={() => fileRef.current?.click()}
                     >
                         <span className="block size-6">
                             <img src={addFile} alt="" className="object-cover"/>
@@ -256,7 +256,21 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd,
                                 )}
                             </div>
                         )}
-                        <button className="flex flex-col justify-center gap-3 items-center w-100 h-60 bg-gray-200 hover:bg-gray-300">
+                        <input
+                            ref={fileRef}
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            multiple
+                            hidden
+                            onChange={e => {
+                                onUploadPhotos(Array.from(e.target.files ?? []));
+                                e.target.value = "";
+                            }}
+                        />
+                        <button 
+                            className="flex flex-col justify-center gap-3 items-center w-100 h-60 bg-gray-200 hover:bg-gray-300"
+                            onClick={() => fileRef.current?.click()}
+                        >
                             <span className="block size-10">
                                 <img src={addSquare} alt="" className="object-cover"/>
                             </span>
