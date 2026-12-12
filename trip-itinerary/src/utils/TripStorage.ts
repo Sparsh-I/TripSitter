@@ -56,7 +56,7 @@ export async function addTrip(trip: Omit<Trip, 'id' | 'ownerId' | 'archived' | '
             notes: trip.notes ?? undefined,
             photo: trip.photo ?? undefined,
             archived: false,
-            is_mutli_leg: false,
+            is_multi_leg: false,
         });
     if (error) throw error;
 }
@@ -236,12 +236,12 @@ export async function updateTripLeg(leg: TripLeg): Promise<void> {
     const { error } = await supabase
         .from('trip_legs')
         .update(toLegRow(leg))
-        .eq('id', leg.legId);
+        .eq('leg_id', leg.legId);
     if (error) throw error;
 }
 
 export async function deleteTripLeg(legId: string): Promise<void> {
-    const { error } = await supabase.from('trip_legs').delete().eq('id', legId);
+    const { error } = await supabase.from('trip_legs').delete().eq('leg_id', legId);
     if (error) throw error;
 }
 
