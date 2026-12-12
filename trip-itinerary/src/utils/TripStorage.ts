@@ -252,3 +252,30 @@ export async function uploadPhoto(file: File, path: string): Promise<string> {
     const { data: urlData } = supabase.storage.from('gallery').getPublicUrl(path);
     return urlData.publicUrl;
 }
+
+
+// TRIP PHOTOS
+
+const BUCKET = "trip-photos";
+
+export interface LegPhoto { id: string, path: string; url: string; }
+
+export async function uploadLegPhoto(tripId: string, legId: string, file: File) {
+    if (file.size > 10 * 1024 * 1024) throw new Error("Photos must be under 10MB.");
+
+    const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
+    const path = `${tripId}/${crypto.randomUUID()}.${ext}`;
+
+    const { error: upErr } = await supabase.storage
+        .from(BUCKET)
+        .upload(path, file, { contentType: file.type });
+    if (upErr) throw upErr;
+
+    const { error } = await supabase
+        .from("trip_photos")
+        .insert({ trip_id: tripId, leg_id: legId, path });
+    if (error) {
+        await supabase.storage.from(BUCKET).remove([path]);
+        throw error;
+    }
+}
