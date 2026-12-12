@@ -279,3 +279,38 @@ export async function uploadLegPhoto(tripId: string, legId: string, file: File) 
         throw error;
     }
 }
+
+export async function getPhotosByLeg(tripId: string): Promise<Record<string, LegPhoto[]>> {
+    const { data: rows, error } = await supabase
+        .from("trip_photos")
+        .select("id, leg_id, path")
+        .eq("tripId", tripId)
+        .order("created_at");
+    if (error) throw error;
+    if (rows.length === 0) return {};
+
+    const { data: signed, error: signErr } = await supabase.storage
+        .from(BUCKET)
+        .createSignedUrls(rows.map(r => r.path), 3600);
+    if (signErr) throw signErr;
+
+    const byLeg: Record<string, LegPhoto[]> = {};
+    rows.forEach((r, i) => {
+        const url = signed[i]?.signedUrl;
+        if (!url || !r.leg_id) return;
+        (byLeg[r.leg_id] ??= []).push({ id: r.id, path: r.path, url });
+    });
+
+    return byLeg;
+}
+
+export async function getTripLegsWithPhotos(tripId: string): Promise<TripLeg[]> {
+    const [legs, photos] = await Promise.all([getTripLegs(tripId), getPhotosByLeg(tripId)]);
+    return legs.map(l => ({ ...l, photos: photos[l.legId] ?? [] }));
+}
+
+export async function deleteLegPhoto(photo: { id: string; path: string }) {
+    await supabase.storage.from(BUCKET).remove([photo.path]);
+    const { error } = await supabase.from("trip_photos").delete().eq("id", photo.id);
+    if (error) throw error;
+}
