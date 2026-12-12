@@ -12,12 +12,13 @@ interface Props {
     tripLegs: TripLeg[];
     onUpdateLeg: (legId: string, patch: Partial<TripLeg>) => void;
     onAddLeg: () => Promise<TripLeg | undefined>;
+    onUploadPhotos: (legId: string, files: File[]) => Promise<void>;
     tripStart: Date;
     tripEnd: Date;
     multiLeg: boolean
 }
 
-export default function TripLegsTab({ tripLegs, onUpdateLeg, onAddLeg, tripStart, tripEnd, multiLeg }: Props) {
+export default function TripLegsTab({ tripLegs, onUpdateLeg, onAddLeg, onUploadPhotos, tripStart, tripEnd, multiLeg }: Props) {
     const [searchParams, setSearchParams] = useSearchParams();
     const { menu, open } = useContextMenu<TripLeg>();
     const [renamingLeg, setRenamingLeg] = useState<TripLeg | null>(null);
@@ -98,6 +99,7 @@ export default function TripLegsTab({ tripLegs, onUpdateLeg, onAddLeg, tripStart
                         onChange={patch => onUpdateLeg(selected.legId, patch)}
                         tripStart={tripStart}
                         tripEnd={tripEnd}
+                        onUploadPhotos={files => onUploadPhotos(selected.legId, files)}
                     />
                 </div>
             </div>

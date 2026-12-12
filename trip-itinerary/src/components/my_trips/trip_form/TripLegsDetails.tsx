@@ -1,5 +1,5 @@
 import { useIsMobile } from "../../../hooks/useIsMobile.ts";
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import addFile from '/assets/my_trips/add-file.svg';
 import addSquare from '/assets/my_trips/add-square.svg';
@@ -17,6 +17,7 @@ interface TripLegsDetailsProps {
     onChange: (patch: Partial<TripLeg>) => void;
     tripStart: Date;
     tripEnd: Date;
+    onUploadPhotos: (files: File[]) => void;
 }
 
 type LinkType = "airbnb" | "custom";
@@ -27,12 +28,6 @@ interface LinkEntry {
     type: LinkType;
     label?: string;
 }
-
-// interface LegPhoto {
-//     id: string;
-//     path: string;
-//     url: string;
-// }
 
 function detectLinkType(url: string): LinkType {
     return AIRBNB_HOSTS.test(url.trim()) ? "airbnb" : "custom";
@@ -50,7 +45,7 @@ function toSafeHref(raw: string): string | null {
     }
 }
 
-export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd }: TripLegsDetailsProps) {
+export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd, onUploadPhotos }: TripLegsDetailsProps) {
     const [flag, setFlag] = useState("");
     const [range, setRange] = useState<DateRange | undefined>({
         from: new Date(tripLeg.startDate),
@@ -106,6 +101,8 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd 
             locationLabel: loc.label,
         });
     }
+
+    const fileRef = useRef<HTMLInputElement>(null);
 
     return (
         <div>
@@ -208,7 +205,21 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd 
 
                 <div>
                     <h3 className="text-left pb-3">Files</h3>
-                    <button className="flex flex-col justify-center gap-3 items-center w-35 h-35 bg-gray-200 hover:bg-gray-300">
+                    <input
+                        ref={fileRef}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        multiple
+                        hidden
+                        onChange={e => {
+                            onUploadPhotos(Array.from(e.target.files ?? []));
+                            e.target.value = "";
+                        }}
+                    />
+                    <button 
+                        className="flex flex-col justify-center gap-3 items-center w-35 h-35 bg-gray-200 hover:bg-gray-300"
+                        onClick={() => fileRef.current?.click()}
+                    >
                         <span className="block size-6">
                             <img src={addFile} alt="" className="object-cover"/>
                         </span>

@@ -10,7 +10,7 @@ import DatePicker from "../../components/global/DatePicker.tsx";
 import type { DateRange } from "react-day-picker";
 
 import type { TripLocation } from "../../components/global/LocationSearch.tsx";
-import { addTrip, addTripLeg, getTripById, getTripLegs, updateTrip, updateTripLeg, /* uploadPhoto */ } from "../../utils/TripStorage.ts";
+import { addTrip, addTripLeg, getPhotosByLeg, getTripById, getTripLegs, updateTrip, updateTripLeg, uploadLegPhoto, /* uploadPhoto */ } from "../../utils/TripStorage.ts";
 import type { Trip, TripLeg } from "../../types/Trip.ts";
 
 import placeholder from '/assets/my_trips/placeholder.jpg'
@@ -73,27 +73,6 @@ export default function TripFormPage() {
             
         return () => { cancelled = true; };
     }, [tripDetails?.id]);
-
-    // useEffect(() => {
-    //     setTripLegs([
-    //         {
-    //             legId: "test-1",
-    //             locationLabel: "Test leg",
-    //             photos: [
-    //                 "https://i.pinimg.com/736x/51/d0/be/51d0bee2f524d4ded52831ba446e3620.jpg",
-    //                 "https://i.pinimg.com/736x/37/a1/aa/37a1aa9b33ad6710b0d3dcf3ae759c16.jpg",
-    //             ],
-    //         } as any,
-    //         // {
-    //         //     legId: "test-2",
-    //         //     locationLabel: "Another test leg",
-    //         //     photos: [
-    //         //         "https://i.pinimg.com/736x/82/fd/9c/82fd9caa6e595ce294861923be8b344f.jpg",
-    //         //         "https://i.pinimg.com/736x/48/d6/fd/48d6fda15ce21a7d8707ad6d7249d266.jpg",
-    //         //     ],
-    //         // } as any,
-    //     ]);
-    // }, []);
 
     if (loading) return <SplashScreen />;
     if (isEditing && !tripDetails) {
@@ -215,11 +194,19 @@ export default function TripFormPage() {
         }
     }
 
-    // function addPhoto(file: File) {
-    //     if (!tripDetails) return;
-    //     const path = `trip_${tripDetails.id}/${crypto.randomUUID()}_${file.name}`;
-    //     uploadPhoto(file, path);
-    // }
+    async function uploadPhotos(legId: string, files: File[]) {
+        if (!tripDetails) return;
+
+        try {
+            for (const f of files) await uploadLegPhoto(tripDetails.id, legId, f);
+            const photos = (await getPhotosByLeg(tripDetails.id))[legId] ?? [];
+            setTripLegs(prev => prev.map(l => l.legId === legId ? { ...l, photos } : l));
+            setSavedLegs(prev => prev.map(l => l.legId === legId ? { ...l, photos } : l));
+        } catch (e) {
+            console.error(e);
+            alert("Couldn't upload photo.")
+        }
+    }
 
     const tripTypeLocked = tripLegs.length > 1;
 
@@ -340,6 +327,7 @@ export default function TripFormPage() {
                             tripLegs={tripLegs} 
                             onUpdateLeg={updateLeg}
                             onAddLeg={addLeg} 
+                            onUploadPhotos={uploadPhotos}
                             tripStart={new Date(tripDetails.startDate)}
                             tripEnd={new Date(tripDetails.endDate)}
                             multiLeg={isMultiLeg}

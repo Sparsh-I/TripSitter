@@ -13,7 +13,7 @@ import ProtectedRoute from "./components/global/ProtectedRoute.tsx";
 import { supabase } from "./utils/SupabaseClient.ts";
 import { useEffect, useState } from "react";
 import { getProfile } from "./utils/ProfileUtils.ts";
-import TripFormPage from "./pages/trips_pages/TripForm.tsx";
+import TripFormPage from "./pages/trips_pages/TripFormPage.tsx";
 
 async function checkHasProfile(userId: string): Promise<boolean> {
     const profile = await getProfile(userId);
