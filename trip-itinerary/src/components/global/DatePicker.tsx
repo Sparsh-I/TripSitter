@@ -61,7 +61,7 @@ export default function DatePicker({ selected, onSelect, variant = 'default', fi
             />
 
             {open && (
-                <div className={`${positioning} mt-1 w-max rounded-lg bg-white p-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.15)] max-md:left-0 max-md:w-77`}>
+                <div className={`${positioning} mt-1 w-max rounded-lg text-xs bg-white p-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.15)] max-md:left-0 max-md:w-77`}>
                     <DayPicker
                         mode="range"
                         selected={selected}
@@ -69,7 +69,7 @@ export default function DatePicker({ selected, onSelect, variant = 'default', fi
                         numberOfMonths={numMonths}
                         disabled={{ before: new Date() }}
                     />
-                    <div style={{display: 'flex', justifyContent: 'space-around'}}>
+                    <div className="flex justify-around">
                         <button className="bg-gray-500" onClick={clearDates}>Clear</button>
                         <button onClick={() => setOpen(false)}>Save</button>
                     </div>
