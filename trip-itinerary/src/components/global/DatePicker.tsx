@@ -10,9 +10,11 @@ interface DatePickerProps {
     variant?: 'default' | 'popup';
     fieldSize: number;
     numMonths?: number;
+    customStyling?: string;
+    below?: boolean;
 }
 
-export default function DatePicker({ selected, onSelect, variant = 'default', fieldSize, numMonths = 2 }: DatePickerProps) {
+export default function DatePicker({ selected, onSelect, variant = 'default', fieldSize, numMonths = 2, customStyling = '', below = false}: DatePickerProps) {
     const [open, setOpen] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
 
@@ -24,12 +26,22 @@ export default function DatePicker({ selected, onSelect, variant = 'default', fi
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
+    const styling = 
+        customStyling.trim() 
+            ? customStyling
+            : 'date-picker-field';
+
     const inputValue =
         selected?.from && selected?.to
             ? `${formatDate(selected.from)} ➜ ${formatDate(selected.to)}`
             : selected?.from
                 ? `${formatDate(selected.from)}-...}`
                 : '';
+    
+    const positioning = 
+        below
+            ? "absolute top-10 z-1001"
+            : "absolute left-65 z-1001";
 
     function clearDates() {
         onSelect(undefined);
@@ -44,13 +56,12 @@ export default function DatePicker({ selected, onSelect, variant = 'default', fi
                 placeholder="When?"
                 value={inputValue}
                 onClick={() => setOpen((prev) => !prev)}
-                className="date-picker-field"
+                className={styling}
                 size={fieldSize}
             />
 
             {open && (
-                <div className="absolute left-65 z-1001 mt-1 w-max rounded-lg bg-white p-2.5
-                                shadow-[0_4px_12px_rgba(0,0,0,0.15)] max-md:left-0 max-md:w-77">
+                <div className={`${positioning} mt-1 w-max rounded-lg bg-white p-2.5 shadow-[0_4px_12px_rgba(0,0,0,0.15)] max-md:left-0 max-md:w-77`}>
                     <DayPicker
                         mode="range"
                         selected={selected}
