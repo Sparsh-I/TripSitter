@@ -38,7 +38,7 @@ export default function HomePage() {
             <NavBar/>
             <main className="flex-1">
                 <div className="relative overflow-hidden">
-                    <div className="w-full h-[95vh] bg-cover bg-position-[center_45%] box-border"
+                    <div className="w-full h-[91vh] bg-cover bg-position-[center_45%] box-border"
                         style={{ backgroundImage: `url(${chosenImage.url})`}}>
                     </div>
                     <div className="absolute inset-0 bg-black/20"></div>
@@ -47,7 +47,6 @@ export default function HomePage() {
                             Welcome back{!loading && `, ${name}`}! Planning a trip?
                         </h2>
                         <QuickTrip/>
-                        {/* TODO: add a information tooltip to the bottom right of the image to show the info */}
                     </div>
                     <div className="absolute bottom-10 right-10">
                         <div className="group relative inline-flex items-center">
