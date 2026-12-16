@@ -6,72 +6,13 @@ import Footer from "../../components/global/Footer.tsx";
 import {useEffect, useState} from "react";
 import {getProfile} from "../../utils/ProfileUtils.ts";
 import { useAuthContext } from '../../context/AuthContext.tsx';
-
-interface LinkItem {
-  url: string;
-  info: string;
-  credits?: React.ReactNode;
-}
+import { imageGallery } from '../../data/HomepageImages.tsx';
 
 export default function HomePage() {
     const [name, setName] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(true);
     const { session } = useAuthContext();
     const userId = session?.user.id;
-
-    const imageGallery: LinkItem[] = [
-        { 
-            url: "/assets/images/homepage_rotation/lake.jpg", 
-            info: "Cabin Lake, West Vancouver, BC. Photo by me."
-        },
-        { 
-            url: "/assets/images/homepage_rotation/foggy_hillside.jpg", 
-            info: "Sausalito Boardwalk, California. Photo by me."
-        },
-        { 
-            url: "/assets/images/homepage_rotation/italian_cliff.jpg", 
-            info: "Vernazza, Italy. Photo by ", 
-            credits: (
-                <a 
-                    href="https://unsplash.com/@andersjilden"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline hover:text-blue-100"
-                >
-                    Anders Jildén
-                </a>
-            )
-        },
-        { 
-            url: "/assets/images/homepage_rotation/uk_train.jpg", 
-            info: "Glenfinnan Viaduct, United Kingdom. Photo by ", 
-            credits: (
-                <a 
-                    href="https://unsplash.com/@jack_anstey"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline hover:text-blue-100"
-                >
-                    Jack Anstey
-                </a>
-            )
-        },
-        { 
-            url: "/assets/images/homepage_rotation/romania_peak.jpg", 
-            info: "Ciucaș Peak, Romania. Photo by ", 
-            credits: (
-                <a 
-                    href="https://unsplash.com/@urban_vintage"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline hover:text-blue-100"
-                >
-                    Urban Vintage
-                </a>
-            )
-        },
-        // TODO: add a LOT more photos and description
-    ];
 
     const [chosenImage, setChosenImage] = useState(imageGallery[0]);
 
@@ -117,7 +58,7 @@ export default function HomePage() {
                                            text-sm font-semibold text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500
                                            bg-black/60 text-white"
                             >
-                                <span className="mr-4">ⓘ</span> You like what you see?
+                                <span className="mr-4">ⓘ</span> Like what you see?
                             </button>
 
                             <div
@@ -129,7 +70,20 @@ export default function HomePage() {
                                            group-focus-within:opacity-100"
                             >
                                 {chosenImage.info}
-                                {chosenImage.credits}
+                                {chosenImage.creditsName && chosenImage.creditsLink && (
+                                    <>
+                                        {" Photo by "}
+                                        <a
+                                            href={chosenImage.creditsLink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="underline hover:text-blue-100"
+                                        >
+                                            {chosenImage.creditsName}
+                                        </a>
+                                        .
+                                    </>
+                                )}
                                 <span
                                 className="absolute left-1/2 top-full h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-slate-900"
                                 aria-hidden="true"
