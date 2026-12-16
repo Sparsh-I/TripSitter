@@ -21,15 +21,15 @@ export default function HomePage() {
 
     const imageGallery: LinkItem[] = [
         { 
-            url: "/assets/images/lake.jpg", 
-            info: "Cabin Lake in West Vancouver, BC."
+            url: "/assets/images/homepage_rotation/lake.jpg", 
+            info: "Cabin Lake, West Vancouver, BC. Photo by me."
         },
         { 
-            url: "/assets/images/foggy_hillside.jpg", 
-            info: "Sausalito Boardwalk in California."
+            url: "/assets/images/homepage_rotation/foggy_hillside.jpg", 
+            info: "Sausalito Boardwalk, California. Photo by me."
         },
         { 
-            url: "/assets/images/italian_cliff.jpg", 
+            url: "/assets/images/homepage_rotation/italian_cliff.jpg", 
             info: "Vernazza, Italy. Photo by ", 
             credits: (
                 <a 
@@ -39,6 +39,34 @@ export default function HomePage() {
                     className="underline hover:text-blue-100"
                 >
                     Anders Jildén
+                </a>
+            )
+        },
+        { 
+            url: "/assets/images/homepage_rotation/uk_train.jpg", 
+            info: "Glenfinnan Viaduct, United Kingdom. Photo by ", 
+            credits: (
+                <a 
+                    href="https://unsplash.com/@jack_anstey"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-blue-100"
+                >
+                    Jack Anstey
+                </a>
+            )
+        },
+        { 
+            url: "/assets/images/homepage_rotation/romania_peak.jpg", 
+            info: "Ciucaș Peak, Romania. Photo by ", 
+            credits: (
+                <a 
+                    href="https://unsplash.com/@urban_vintage"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-blue-100"
+                >
+                    Urban Vintage
                 </a>
             )
         },
