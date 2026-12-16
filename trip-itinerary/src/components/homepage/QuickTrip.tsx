@@ -32,7 +32,7 @@ export default function QuickTrip() {
 
     return (
         <div className="flex flex-col">
-            <div className="flex flex-row gap-[1.3em] pt-[4em] max-md:flex-col max-md:p-0 relative">
+            <div className="flex flex-row gap-[1.3em] pt-10 max-md:flex-col max-md:p-0 relative">
                 <div className="flex flex-col gap-2">
                     {/* <h3 className="text-(--background-colour) px-[18px] w-fit bg-(--secondary-colour) rounded-xl mx-0">
                         Title

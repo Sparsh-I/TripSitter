@@ -40,7 +40,7 @@ export default function DatePicker({ selected, onSelect, variant = 'default', fi
     
     const positioning = 
         below
-            ? "absolute top-10 z-1001"
+            ? "absolute top-15 z-1001"
             : "absolute left-65 z-1001";
 
     function clearDates() {
