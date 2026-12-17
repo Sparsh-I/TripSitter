@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { DayPicker } from 'react-day-picker';
-import type { DateRange } from 'react-day-picker';
+import type { DateRange, Matcher } from 'react-day-picker';
 import 'react-day-picker/dist/style.css';
 import { formatDate } from "../../utils/TripDateUtils.ts";
 
@@ -10,14 +10,20 @@ interface DatePickerProps {
     variant?: 'default' | 'popup';
     fieldSize: number;
     numMonths?: number;
+    minDate?: Date;
+    maxDate?: Date;
     customStyling?: string;
     below?: boolean;
 }
 
-export default function DatePicker({ selected, onSelect, variant = 'default', fieldSize, numMonths = 2, customStyling = '', below = false}: DatePickerProps) {
+export default function DatePicker({ selected, onSelect, variant = 'default', fieldSize, numMonths = 2, minDate, maxDate, customStyling = '', below = false}: DatePickerProps) {
     const [open, setOpen] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
 
+    const disabled: Matcher[] = [
+        ...(minDate ? [{ before: minDate }] : []),
+        ...(maxDate ? [{ after: maxDate }] : []),
+    ];
     useEffect(() => {
         function handleClickOutside(e: MouseEvent) {
             if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
@@ -67,7 +73,10 @@ export default function DatePicker({ selected, onSelect, variant = 'default', fi
                         selected={selected}
                         onSelect={onSelect}
                         numberOfMonths={numMonths}
-                        disabled={{ before: new Date() }}
+                        disabled={disabled}
+                        defaultMonth={selected?.from ?? minDate}
+                        startMonth={minDate} 
+                        endMonth={maxDate}
                     />
                     <div className="flex justify-around">
                         <button className="bg-gray-500" onClick={clearDates}>Clear</button>
