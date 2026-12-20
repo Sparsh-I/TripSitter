@@ -18,6 +18,7 @@ interface TripLegsDetailsProps {
     tripStart: Date;
     tripEnd: Date;
     onUploadPhotos: (files: File[]) => void;
+    onUploadFiles: (files: File[]) => void;
 }
 
 type LinkType = "airbnb" | "custom";
@@ -45,7 +46,7 @@ function toSafeHref(raw: string): string | null {
     }
 }
 
-export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd, onUploadPhotos }: TripLegsDetailsProps) {
+export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd, onUploadPhotos, onUploadFiles }: TripLegsDetailsProps) {
     const [flag, setFlag] = useState("");
     const [range, setRange] = useState<DateRange | undefined>({
         from: new Date(tripLeg.startDate),
@@ -205,20 +206,20 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd,
 
                 <div>
                     <h3 className="text-left pb-3">Files</h3>
-                    {/* <input
+                    <input
                         ref={fileRef}
                         type="file"
-                        accept="image/jpeg,image/png,image/webp"
+                        accept="application/pdf, .pdf"
                         multiple
                         hidden
                         onChange={e => {
-                            onUploadPhotos(Array.from(e.target.files ?? []));
+                            onUploadFiles(Array.from(e.target.files ?? []));
                             e.target.value = "";
                         }}
-                    /> */}
+                    />
                     <button 
                         className="flex flex-col justify-center gap-3 items-center w-35 h-35 bg-gray-200 hover:bg-gray-300"
-                        // onClick={() => fileRef.current?.click()}
+                        onClick={() => fileRef.current?.click()}
                     >
                         <span className="block size-6">
                             <img src={addFile} alt="" className="object-cover"/>

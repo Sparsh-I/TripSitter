@@ -7,18 +7,19 @@ import { useState } from "react";
 import { IconButton } from "../TripPreview.tsx";
 import edit from '/assets/my_trips/edit.svg';
 import RenameTripPopup from "../RenameTripLegPopup.tsx";
+import type { FileKind } from "../../../utils/TripStorage.ts";
 
 interface Props {
     tripLegs: TripLeg[];
     onUpdateLeg: (legId: string, patch: Partial<TripLeg>) => void;
     onAddLeg: () => Promise<TripLeg | undefined>;
-    onUploadPhotos: (legId: string, files: File[]) => Promise<void>;
+    onUploadFiles: (kind: FileKind, legId: string, files: File[]) => Promise<void>;
     tripStart: Date;
     tripEnd: Date;
     multiLeg: boolean
 }
 
-export default function TripLegsTab({ tripLegs, onUpdateLeg, onAddLeg, onUploadPhotos, tripStart, tripEnd, multiLeg }: Props) {
+export default function TripLegsTab({ tripLegs, onUpdateLeg, onAddLeg, onUploadFiles, tripStart, tripEnd, multiLeg }: Props) {
     const [searchParams, setSearchParams] = useSearchParams();
     const { menu, open } = useContextMenu<TripLeg>();
     const [renamingLeg, setRenamingLeg] = useState<TripLeg | null>(null);
@@ -99,7 +100,8 @@ export default function TripLegsTab({ tripLegs, onUpdateLeg, onAddLeg, onUploadP
                         onChange={patch => onUpdateLeg(selected.legId, patch)}
                         tripStart={tripStart}
                         tripEnd={tripEnd}
-                        onUploadPhotos={files => onUploadPhotos(selected.legId, files)}
+                        onUploadPhotos={files => onUploadFiles("photo", selected.legId, files)}
+                        onUploadFiles={files => onUploadFiles("document", selected.legId, files)}
                     />
                 </div>
             </div>

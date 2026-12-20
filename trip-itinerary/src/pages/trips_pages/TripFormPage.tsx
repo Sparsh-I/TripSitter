@@ -10,7 +10,7 @@ import DatePicker from "../../components/global/DatePicker.tsx";
 import type { DateRange } from "react-day-picker";
 
 import type { TripLocation } from "../../components/global/LocationSearch.tsx";
-import { addTrip, addTripLeg, getPhotosByLeg, getTripById, getTripLegs, updateTrip, updateTripLeg, uploadLegPhoto, /* uploadPhoto */ } from "../../utils/TripStorage.ts";
+import { addTrip, addTripLeg, getFilesByLeg, getTripById, getTripLegs, updateTrip, updateTripLeg, uploadLegFile, type FileKind, /* uploadPhoto */ } from "../../utils/TripStorage.ts";
 import type { Trip, TripLeg } from "../../types/Trip.ts";
 
 import placeholder from '/assets/my_trips/placeholder.jpg'
@@ -194,17 +194,23 @@ export default function TripFormPage() {
         }
     }
 
-    async function uploadPhotos(legId: string, files: File[]) {
+    async function uploadFiles(kind: FileKind, legId: string, files: File[]) {
         if (!tripDetails) return;
 
+        const field = kind === "photo" ? "photos" : "documents";
+        const label = kind === "photo" ? "photo" : "file";
+
         try {
-            for (const f of files) await uploadLegPhoto(tripDetails.id, legId, f);
-            const photos = (await getPhotosByLeg(tripDetails.id))[legId] ?? [];
-            setTripLegs(prev => prev.map(l => l.legId === legId ? { ...l, photos } : l));
-            setSavedLegs(prev => prev.map(l => l.legId === legId ? { ...l, photos } : l));
+            for (const f of files) await uploadLegFile(kind, tripDetails.id, legId, f);
+
+            const updated = (await getFilesByLeg(kind, tripDetails.id))[legId] ?? [];
+            const patch = (l: TripLeg) => l.legId === legId ? { ...l, [field]: updated } : l;
+
+            setTripLegs(prev => prev.map(patch));
+            setSavedLegs(prev => prev.map(patch));
         } catch (e) {
             console.error(e);
-            alert("Couldn't upload photo.")
+            alert(`Couldn't upload ${label}.`);
         }
     }
 
@@ -327,7 +333,7 @@ export default function TripFormPage() {
                             tripLegs={tripLegs} 
                             onUpdateLeg={updateLeg}
                             onAddLeg={addLeg} 
-                            onUploadPhotos={uploadPhotos}
+                            onUploadFiles={uploadFiles}
                             tripStart={new Date(tripDetails.startDate)}
                             tripEnd={new Date(tripDetails.endDate)}
                             multiLeg={isMultiLeg}
