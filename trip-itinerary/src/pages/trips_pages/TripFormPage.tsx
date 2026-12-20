@@ -10,7 +10,7 @@ import DatePicker from "../../components/global/DatePicker.tsx";
 import type { DateRange } from "react-day-picker";
 
 import type { TripLocation } from "../../components/global/LocationSearch.tsx";
-import { addTrip, addTripLeg, getFilesByLeg, getTripById, getTripLegs, updateTrip, updateTripLeg, uploadLegFile, type FileKind, /* uploadPhoto */ } from "../../utils/TripStorage.ts";
+import { addTrip, addTripLeg, getFilesByLeg, getTripById, getTripLegs, getTripLegsWithFiles, updateTrip, updateTripLeg, uploadLegFile, type FileKind, /* uploadPhoto */ } from "../../utils/TripStorage.ts";
 import type { Trip, TripLeg } from "../../types/Trip.ts";
 
 import placeholder from '/assets/my_trips/placeholder.jpg'
@@ -64,13 +64,17 @@ export default function TripFormPage() {
     }, [id]);
 
     useEffect(() => {
-        let cancelled = false;
         if (!tripDetails?.id) return;
+        let cancelled = false;
 
-        getTripLegs(tripDetails.id)
-            .then(legs => { if (!cancelled) { setSavedLegs(legs); setTripLegs(legs); } })
-            .catch(e => console.error("Failed to load trip legs:", e));
-            
+        getTripLegsWithFiles(tripDetails.id)
+            .then(legs => {
+                if (cancelled) return;
+                setSavedLegs(legs);
+                setTripLegs(legs);
+            })
+            .catch(err => console.error("Failed to load trip legs:", err));
+
         return () => { cancelled = true; };
     }, [tripDetails?.id]);
 

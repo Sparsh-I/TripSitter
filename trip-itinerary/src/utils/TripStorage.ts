@@ -1,4 +1,4 @@
-import type { Trip, TripInvite, TripLeg, TripMember } from '../types/Trip.ts';
+import type { LegFile, Trip, TripInvite, TripLeg, TripMember } from '../types/Trip.ts';
 import {supabase} from "./SupabaseClient";
 
 // TRIP INFORMATION
@@ -265,13 +265,6 @@ const KINDS = {
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
-export interface LegFile {
-    id: string;
-    path: string;
-    url: string;
-    name?: string; 
-}
-
 type FileRow = {
     id: string;
     leg_id: string | null;
@@ -335,12 +328,21 @@ export async function deleteLegFile(kind: FileKind, file: { id: string; path: st
     if (error) throw error;
 }
 
+type FilesByLeg = Record<string, LegFile[]>;
+
 export async function getTripLegsWithFiles(tripId: string): Promise<TripLeg[]> {
+    const safe = (kind: FileKind): Promise<FilesByLeg> =>
+        getFilesByLeg(kind, tripId).catch(e => {
+            console.error(`${kind}s failed to load:`, e);
+            return {} as FilesByLeg;
+        });
+
     const [legs, photos, documents] = await Promise.all([
         getTripLegs(tripId),
-        getFilesByLeg("photo", tripId),
-        getFilesByLeg("document", tripId),
+        safe("photo"),
+        safe("document"),
     ]);
+
     return legs.map(l => ({
         ...l,
         photos: photos[l.legId] ?? [],
