@@ -1,7 +1,7 @@
 import NavBar from '../components/global/NavBar.tsx';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import {getLegsForTrips, getTripById, getTrips} from "../utils/TripStorage.ts";
+import {getLegsForTrips, getTrips} from "../utils/TripStorage.ts";
 import type { Map as LeafletMap } from "leaflet";
 import L from "leaflet";
 import React, {useEffect, useMemo, useRef, useState} from "react";
