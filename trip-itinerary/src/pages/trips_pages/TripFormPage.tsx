@@ -10,7 +10,7 @@ import DatePicker from "../../components/global/DatePicker.tsx";
 import type { DateRange } from "react-day-picker";
 
 import type { TripLocation } from "../../components/global/LocationSearch.tsx";
-import { addTrip, addTripLeg, getFilesByLeg, getTripById, getTripLegs, getTripLegsWithFiles, updateTrip, updateTripLeg, uploadLegFile, type FileKind, /* uploadPhoto */ } from "../../utils/TripStorage.ts";
+import { addTrip, addTripLeg, getFilesByLeg, getTripById, getTripLegsWithFiles, updateTrip, updateTripLeg, uploadLegFile, type FileKind } from "../../utils/TripStorage.ts";
 import type { Trip, TripLeg } from "../../types/Trip.ts";
 
 import placeholder from '/assets/my_trips/placeholder.jpg'
