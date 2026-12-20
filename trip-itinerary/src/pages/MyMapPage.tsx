@@ -1,17 +1,22 @@
 import NavBar from '../components/global/NavBar.tsx';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import {getLegsForTrips, getTrips} from "../utils/TripStorage.ts";
+import {getLegsForTrips, getTripById, getTrips} from "../utils/TripStorage.ts";
 import type { Map as LeafletMap } from "leaflet";
 import L from "leaflet";
 import React, {useEffect, useMemo, useRef, useState} from "react";
 import Footer from "../components/global/Footer.tsx";
 import {currentItems, futureItems, pastItems} from "../utils/TripDateUtils.ts";
 import type {Trip} from "../types/Trip.ts";
+import type { TripLeg } from '../types/Trip.ts';
+
 import currentPin from "/assets/my_map/current-pin.svg";
 import upcomingPin from "/assets/my_map/upcoming-pin.svg";
 import pastPin from "/assets/my_map/past-pin.svg";
-import type { TripLeg } from '../types/Trip.ts';
+
+import archivedCurrentPin from "/assets/my_map/archived-current-pin.svg";
+import archivedUpcomingPin from "/assets/my_map/archived-upcoming-pin.svg";
+import archivedPastPin from "/assets/my_map/archived-past-pin.svg";
 
 const iconOptions = {
     iconSize: [80, 80] as [number, number],
@@ -19,9 +24,20 @@ const iconOptions = {
     popupAnchor: [0, -40] as [number, number],
 };
 
-const currentIcon = L.icon({...iconOptions, iconUrl: currentPin});
-const upcomingIcon = L.icon({...iconOptions, iconUrl: upcomingPin});
-const pastIcon = L.icon({...iconOptions, iconUrl: pastPin});
+type Category = "current" | "upcoming" | "past";
+
+const ICONS: Record<"active" | "archived", Record<Category, L.Icon>> = {
+    active: {
+        current: L.icon({...iconOptions, iconUrl: currentPin}),
+        upcoming: L.icon({...iconOptions, iconUrl: upcomingPin}),
+        past: L.icon({...iconOptions, iconUrl: pastPin}),
+    },
+    archived: {
+        current: L.icon({...iconOptions, iconUrl: archivedCurrentPin}),
+        upcoming: L.icon({...iconOptions, iconUrl: archivedUpcomingPin}),
+        past: L.icon({...iconOptions, iconUrl: archivedPastPin}),
+    }
+};
 
 type FilterType = "all" | "current" | "upcoming" | "past";
 
@@ -31,6 +47,7 @@ export default function MyMapPage() {
     const [allTripLegs, setAllTripLegs] = useState<TripLeg[]>([]);
     const [filter, setFilter] = useState<FilterType>("all");
     const [, setLoading] = useState(true);
+    const [showArchived, setShowArchived] = useState(false);
 
     // use this for when supabase storage is being used
     useEffect(() => {
@@ -77,12 +94,27 @@ export default function MyMapPage() {
         return labels;
     }, [allTrips, allTripLegs]);
 
+    const archivedTripIds = useMemo(
+        () => new Set(allTrips.filter(t => t.archived).map(t => t.id)),
+        [allTrips]
+    );
+
+    const isArchived = (leg: TripLeg) => archivedTripIds.has(leg.tripId);
+
+    const visibleLegs = showArchived ? allTripLegs : allTripLegs.filter(l => !isArchived(l));
+
+    function getTripLegCategory(leg: TripLeg): Exclude<FilterType, "all"> {
+        const now = new Date();
+        if (now >= new Date(leg.startDate) && now <= new Date(leg.endDate)) return "current";
+        if (new Date(leg.startDate) > now) return "upcoming";
+        return "past";
+    }
 
     const places =
-        filter === "current" ? currentItems(allTripLegs)
-        : filter === "upcoming" ? futureItems(allTripLegs)
-        : filter === "past" ? pastItems(allTripLegs)
-        : allTripLegs;
+        filter === "current" ? currentItems(visibleLegs)
+        : filter === "upcoming" ? futureItems(visibleLegs)
+        : filter === "past" ? pastItems(visibleLegs)
+        : visibleLegs;
 
     function handleMarkerClick(lat: number, lng: number) {
         mapRef.current?.flyTo([lat, lng], 10, {
@@ -92,23 +124,6 @@ export default function MyMapPage() {
 
     function handleFilterChange(e: React.ChangeEvent<HTMLInputElement>) {
         setFilter(e.target.value as FilterType);
-    }
-
-    function getTripLegCategory(leg: TripLeg): FilterType {
-        const now = new Date();
-        const start = new Date(leg.startDate);
-        const end = new Date(leg.endDate);
-
-        if (now >= start && now <= end) return "current";
-        if (start > now) return "upcoming";
-        return "past";
-    }
-
-    const iconMap: Record<FilterType, L.Icon> = {
-        current: currentIcon,
-        upcoming: upcomingIcon,
-        past: pastIcon,
-        all: currentIcon,
     }
 
     const FILTER_COLOURS: Record<FilterType, string> = {
@@ -160,34 +175,46 @@ export default function MyMapPage() {
                             <FilterButton text="Past" selected={filter} onChange={handleFilterChange} />
                         </div>
                     </div>
+                    <div className="flex flex-row px-[15%] items-start">
+                        <MapContainer
+                            ref={mapRef}
+                            center={[20, 0] as [number, number]}
+                            zoom={2}
+                            minZoom={2}
+                            className="mx-auto h-[750px] w-full max-md:h-[800px]"
+                            maxBounds={[[-90, -360], [90, 360]]}
+                            maxBoundsViscosity={1.0}
+                            worldCopyJump={true}
+                        >
+                            <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" noWrap={false}/>
+                                {places.map((place) => {
+                                    const icon = ICONS[isArchived(place) ? "archived" : "active"][getTripLegCategory(place)];
+                                    const label = legLabels.get(place.legId) ?? place.locationLabel;
+                                    return (
+                                        <Marker
+                                            key={place.legId}
+                                            title={label}
+                                            position={[place.lat, place.lng]}
+                                            icon={icon}
+                                            eventHandlers={{click: () => handleMarkerClick(place.lat, place.lng)}}
+                                        >
+                                            <Popup>{label}</Popup>
+                                        </Marker>
+                                    )
+                                })};
+                        </MapContainer>
 
-                    <MapContainer
-                        ref={mapRef}
-                        center={[20, 0] as [number, number]}
-                        zoom={2}
-                        minZoom={2}
-                        className="mx-auto h-[750px] w-full max-md:h-[800px]"
-                        maxBounds={[[-90, -360], [90, 360]]}
-                        maxBoundsViscosity={1.0}
-                        worldCopyJump={true}
-                    >
-                        <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" noWrap={false}/>
-                            {places.map((place) => {
-                                const category = getTripLegCategory(place);
-                                const label = legLabels.get(place.legId) ?? place.locationLabel;
-                                return (
-                                    <Marker
-                                        key={place.legId}
-                                        title={label}
-                                        position={[place.lat, place.lng]}
-                                        icon={iconMap[category]}
-                                        eventHandlers={{click: () => handleMarkerClick(place.lat, place.lng)}}
-                                    >
-                                        <Popup>{label}</Popup>
-                                    </Marker>
-                                )
-                            })};
-                    </MapContainer>
+                        <div className="flex items-center gap-2">
+                            <input
+                                type="checkbox"
+                                id="map-show-archived"
+                                checked={showArchived}
+                                onChange={e => setShowArchived(e.target.checked)}
+                                className="size-5 cursor-pointer accent-(--yellow-pin)"
+                            />
+                            <label htmlFor="map-show-archived" className="cursor-pointer">Archived</label>
+                        </div>
+                    </div>
                 </div>
             </main>
             <Footer/>
