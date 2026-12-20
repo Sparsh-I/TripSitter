@@ -308,6 +308,11 @@ button:hover {
     }
 }
 
+.rdp-day {
+    width: 30px;
+    height: 30px;
+}
+
 /* Days in between the range */
 .rdp-day_range_middle {
     background-color: var(--primary-colour-alt2);
@@ -326,8 +331,8 @@ button:hover {
 .rdp-day_button {
     padding: 0;
     border-radius: 50%;
-    width: 45px;
-    height: 45px;
+    width: 35px;
+    height: 35px;
     color: var(--secondary-colour);
 }
 
@@ -356,7 +361,7 @@ button:hover {
 }
 
 .rdp-caption_label {
-    padding: 13px
+    padding: 10px
 }
 
 .rdp-chevron {

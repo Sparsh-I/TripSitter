@@ -167,10 +167,11 @@ export default function MyMapPage() {
                         zoom={2}
                         minZoom={2}
                         className="mx-auto h-[750px] w-full max-md:h-[800px]"
-                        maxBounds={[[-90, -180], [90, 180]]}
+                        maxBounds={[[-90, -360], [90, 360]]}
                         maxBoundsViscosity={1.0}
+                        worldCopyJump={true}
                     >
-                        <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" noWrap={true}/>
+                        <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" noWrap={false}/>
                             {places.map((place) => {
                                 const category = getTripLegCategory(place);
                                 const label = legLabels.get(place.legId) ?? place.locationLabel;
