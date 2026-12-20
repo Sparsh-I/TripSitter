@@ -13,6 +13,13 @@ export interface Trip {
     isMultiLeg: boolean;
 }
 
+export interface LegFile {
+    id: string;
+    path: string;
+    url: string;
+    name?: string;
+}
+
 export interface TripLeg {
     tripId: string;
     legId: string;
@@ -23,8 +30,8 @@ export interface TripLeg {
     startDate: Date;
     endDate: Date;
     links?: string[];
-    documents?: { id: string; path: string; url: string }[];
-    photos?: { id: string; path: string; url: string }[];
+    documents?: LegFile[];
+    photos?: LegFile[];
     notes?: string;
 }
 

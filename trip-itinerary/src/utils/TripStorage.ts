@@ -1,4 +1,4 @@
-import type { Trip, TripInvite, TripLeg, TripMember } from '../types/Trip.ts';
+import type { LegFile, Trip, TripInvite, TripLeg, TripMember } from '../types/Trip.ts';
 import {supabase} from "./SupabaseClient";
 
 // TRIP INFORMATION
@@ -56,7 +56,7 @@ export async function addTrip(trip: Omit<Trip, 'id' | 'ownerId' | 'archived' | '
             notes: trip.notes ?? undefined,
             photo: trip.photo ?? undefined,
             archived: false,
-            is_mutli_leg: false,
+            is_multi_leg: false,
         });
     if (error) throw error;
 }
@@ -236,12 +236,12 @@ export async function updateTripLeg(leg: TripLeg): Promise<void> {
     const { error } = await supabase
         .from('trip_legs')
         .update(toLegRow(leg))
-        .eq('id', leg.legId);
+        .eq('leg_id', leg.legId);
     if (error) throw error;
 }
 
 export async function deleteTripLeg(legId: string): Promise<void> {
-    const { error } = await supabase.from('trip_legs').delete().eq('id', legId);
+    const { error } = await supabase.from('trip_legs').delete().eq('leg_id', legId);
     if (error) throw error;
 }
 
@@ -251,4 +251,101 @@ export async function uploadPhoto(file: File, path: string): Promise<string> {
 
     const { data: urlData } = supabase.storage.from('gallery').getPublicUrl(path);
     return urlData.publicUrl;
+}
+
+
+// TRIP FILES
+
+export type FileKind = "photo" | "document";
+
+const KINDS = {
+    photo:    { bucket: "trip-photos", table: "trip_photos" },
+    document: { bucket: "trip-files",  table: "trip_documents" },
+} as const;
+
+const MAX_BYTES = 10 * 1024 * 1024;
+
+type FileRow = {
+    id: string;
+    leg_id: string | null;
+    path: string;
+    file_name?: string | null;
+};
+
+export async function uploadLegFile(kind: FileKind, tripId: string, legId: string, file: File) {
+    if (file.size > MAX_BYTES) throw new Error("Files must be under 10 MB.");
+    const { bucket, table } = KINDS[kind];
+
+    const ext = file.name.split(".").pop()?.toLowerCase() ?? "bin";
+    const path = `${tripId}/${crypto.randomUUID()}.${ext}`;
+
+    const { error: upErr } = await supabase.storage
+        .from(bucket)
+        .upload(path, file, { contentType: file.type });
+    if (upErr) throw upErr;
+
+    const row: Record<string, unknown> = { trip_id: tripId, leg_id: legId, path };
+    if (kind === "document") row.file_name = file.name;
+
+    const { error } = await supabase.from(table).insert(row);
+    if (error) {
+        await supabase.storage.from(bucket).remove([path]);
+        throw error;
+    }
+}
+
+export async function getFilesByLeg(kind: FileKind, tripId: string): Promise<Record<string, LegFile[]>> {
+    const { bucket, table } = KINDS[kind];
+
+    const { data, error } = await supabase
+        .from(table)
+        .select(kind === "document" ? "id, leg_id, path, file_name" : "id, leg_id, path")
+        .eq("trip_id", tripId)
+        .order("created_at");
+    if (error) throw error;
+
+    const rows = (data ?? []) as unknown as FileRow[];
+    if (rows.length === 0) return {};
+
+    const { data: signed, error: signErr } = await supabase.storage
+        .from(bucket)
+        .createSignedUrls(rows.map(r => r.path), 3600);
+    if (signErr) throw signErr;
+
+    const byLeg: Record<string, LegFile[]> = {};
+    rows.forEach((r: any, i) => {
+        const url = signed[i]?.signedUrl;
+        if (!url || !r.leg_id) return;
+        (byLeg[r.leg_id] ??= []).push({ id: r.id, path: r.path, url, name: r.file_name });
+    });
+    return byLeg;
+}
+
+export async function deleteLegFile(kind: FileKind, file: { id: string; path: string }) {
+    const { bucket, table } = KINDS[kind];
+    await supabase.storage.from(bucket).remove([file.path]);
+    const { error } = await supabase.from(table).delete().eq("id", file.id);
+    if (error) throw error;
+}
+
+type FilesByLeg = Record<string, LegFile[]>;
+
+export async function getTripLegsWithFiles(tripId: string): Promise<TripLeg[]> {
+    const safe = (kind: FileKind): Promise<FilesByLeg> =>
+        getFilesByLeg(kind, tripId).catch(e => {
+            console.error(`${kind}s failed to load:`, e);
+            return {} as FilesByLeg;
+        });
+
+    const [legs, photos, documents] = await Promise.all([
+        getTripLegs(tripId),
+        safe("photo"),
+        safe("document"),
+    ]);
+
+    return legs.map(l => ({
+        ...l,
+        photos: photos[l.legId] ?? [],
+        documents: documents[l.legId] ?? [],
+    }));
 }
