@@ -34,7 +34,7 @@ export default function PreviewTripPopup({ trip, onClose }: PreviewPopupProps) {
                 <button onClick={onClose} className="popup-close">x</button>
                 <h2>{trip.title}</h2>
 
-                <div className={`w-full h-80 bg-(--primary-colour-alt) bg-cover bg-center mt-1.25 mb-2.5
+                <div className={`w-full h-80 bg-(--primary-colour-dark) bg-cover bg-center mt-1.25 mb-2.5
                                 ${trip.photo ?? "bg-[url(/assets/my_trips/placeholder.jpg)]"}`}
                 />
                 <table className="mx-auto [&_td]:p-4">

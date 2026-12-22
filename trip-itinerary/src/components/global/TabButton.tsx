@@ -11,15 +11,15 @@ export function TabButton({ active, alt = false, tab = false, className = "", ..
 
         const feet =
             "before:absolute before:bottom-0 before:-left-3 before:size-3 before:rounded-br-xl " +
-            "before:shadow-[2px_2px_0_2px_var(--primary-colour-alt)] " +
+            "before:shadow-[2px_2px_0_2px_var(--primary-colour-dark)] " +
             "after:absolute after:bottom-0 after:-right-3 after:size-3 after:rounded-bl-xl " +
-            "after:shadow-[-2px_2px_0_2px_var(--primary-colour-alt)]";
+            "after:shadow-[-2px_2px_0_2px_var(--primary-colour-dark)]";
 
         style = active
-            ? `${base} ${feet} z-10 bg-(--primary-colour-alt) text-white`
+            ? `${base} ${feet} z-10 bg-(--primary-colour-dark) text-white`
             : alt
                 ? `${base}`
-                : `${base} bg-white hover:bg-(--background-colour-alt)`;
+                : `${base} bg-white hover:bg-(--white-alt)`;
     }
 
     return <button className={`${style} ${className}`} {...props} />;

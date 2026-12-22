@@ -14,13 +14,17 @@
 :root {
   --font: 'Space Grotesk', sans-serif;
   /* colour palette */
-  --primary-colour: #88bfff;
-  --primary-colour-alt: #7385fa;
-  --primary-colour-alt2: #aed4ff;
-  --secondary-colour: #3c3c3c;
-  --secondary-colour-alt: #252525;
-  --background-colour: #F5F5F5;
-  --background-colour-alt: #E1E1E1;
+  --primary-colour: #98c1d9;
+  --accent-colour: #ee6c4d;
+
+  --primary-colour-light: #e0fbfc;
+  --primary-colour-dark: #3d5a80;
+
+  --black: #252525;
+  --black-alt: #3c3c3c;
+
+  --white: #F5F5F5;
+  --white-alt: #E1E1E1;
 
   --custom-green: #0DB781;
   --custom-red: #ff5252;
@@ -42,7 +46,7 @@
 
 body {
   background: #fff;
-  color: var(--secondary-colour);
+  color: var(--black);
 }
 
 @keyframes logo-spin {
@@ -81,12 +85,12 @@ select {
     input, textarea, select {
         font-family: var(--font), sans-serif;
         font-size: medium;
-        background-color: var(--background-colour);
-        border: var(--background-colour);
+        background-color: var(--white);
+        border: var(--white);
         border-radius: 50px;
         height: 45px;
         padding: 0.5em 1.3em;
-        color: var(--secondary-colour)
+        color: var(--black)
     }
 
     input[type="radio"] {
@@ -119,7 +123,7 @@ select {
     }
 
     .no-content-display {
-        background-color: var(--background-colour);
+        background-color: var(--white);
         border-radius: 15px;
         padding: 30px;
         margin: 20px 0;
@@ -132,8 +136,8 @@ select {
         border: none;
         width: fit-content;
         height: fit-content;
-        background-color: var(--primary-colour-alt);
-        color: var(--background-colour);
+        background-color: var(--accent-colour);
+        color: var(--white);
         border-radius: 8px;
         padding: 0.6em 1.2em;
         cursor: pointer;
@@ -146,7 +150,7 @@ select {
 
     p, li, h1, h2, h3, h4 {
         font-family: var(--font), sans-serif;
-        color: var(--secondary-colour);
+        color: var(--black);
     }
 
     h1, h2, h3, h4 {
@@ -198,7 +202,7 @@ select {
 
     .popup-labels {
         text-align: left;
-        color: var(--secondary-colour);
+        color: var(--black);
     }
 
 
@@ -236,7 +240,7 @@ select {
 
 .swiper-button-prev,
 .swiper-button-next {
-    color: var(--primary-colour-alt);
+    color: var(--primary-colour-dark);
     width: 30px;
     height: 30px;
 }
@@ -261,10 +265,10 @@ select {
     --datepicker_start-background: linear-gradient(
         90deg,
         transparent 50%,
-        var(--primary-colour-alt2) 50%);
+        var(--primary-colour-light) 50%);
     --datepicker_end-background: linear-gradient(
         90deg,
-        var(--primary-colour-alt2) 50%,
+        var(--primary-colour-light) 50%,
         transparent 50%)
 }
 
@@ -285,7 +289,7 @@ select {
 }
 
 button:hover {
-    border-color: var(--primary-colour-alt);
+    border-color: var(--primary-colour-dark);
 }
 
 .rdp-selected {
@@ -295,15 +299,15 @@ button:hover {
 
 .rdp-day_button[aria-selected="true"] {
     background-color: var(--primary-colour);
-    color: var(--secondary-colour);
+    color: var(--black);
 }
 
 .rdp-range_middle {
-    background-color: var(--primary-colour-alt2);
+    background-color: var(--primary-colour-light);
 
     .rdp-day_button {
-        color: var(--secondary-colour);
-        border: var(--primary-colour-alt);
+        color: var(--black);
+        border: var(--primary-colour-dark);
         border-radius: 50%;
         background-color: transparent;
     }
@@ -316,17 +320,17 @@ button:hover {
 
 /* Days in between the range */
 .rdp-day_range_middle {
-    background-color: var(--primary-colour-alt2);
+    background-color: var(--primary-colour-light);
 
     .rdp-day_button {
-        background-color: var(--primary-colour-alt2);
-        color: var(--secondary-colour);
+        background-color: var(--primary-colour-light);
+        color: var(--black);
     }
 }
 
 .rdp-day_button:hover {
-    background-color: var(--primary-colour-alt) !important;
-    color: var(--background-colour) !important;
+    background-color: var(--primary-colour-dark) !important;
+    color: var(--white) !important;
 }
 
 .rdp-day_button {
@@ -334,22 +338,22 @@ button:hover {
     border-radius: 50%;
     width: 35px;
     height: 35px;
-    color: var(--secondary-colour);
+    color: var(--black);
 }
 
 .rdp-month_caption, .rdp-weekday {
-    color: var(--secondary-colour);
+    color: var(--black);
 }
 
 .rdp-button_previous, .rdp-button_next {
-    color: var(--secondary-colour);
+    color: var(--black);
 }
 
 .rdp-range_start, .rdp-range_end {
     color: white;
     .rdp-day_button {
-        background-color: var(--primary-colour-alt);
-        border-color: var(--primary-colour-alt);
+        background-color: var(--primary-colour-dark);
+        border-color: var(--primary-colour-dark);
     }
 }
 
@@ -366,7 +370,7 @@ button:hover {
 }
 
 .rdp-chevron {
-    fill: var(--primary-colour-alt)
+    fill: var(--primary-colour-dark)
 }
 
 .location-search-dropdown {

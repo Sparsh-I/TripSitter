@@ -34,7 +34,7 @@ export default function QuickTrip() {
         <div className="flex flex-col">
             <div className="flex flex-row gap-[1.3em] pt-10 max-md:flex-col max-md:p-0 relative">
                 <div className="flex flex-col gap-2">
-                    {/* <h3 className="text-(--background-colour) px-[18px] w-fit bg-(--secondary-colour) rounded-xl mx-0">
+                    {/* <h3 className="text-(--white) px-[18px] w-fit bg-(--black) rounded-xl mx-0">
                         Title
                     </h3> */}
                     <input
@@ -46,7 +46,7 @@ export default function QuickTrip() {
                     />
                 </div>
                 <div className="flex flex-col gap-2">
-                    {/* <h3 className="text-(--background-colour) px-[18px] w-fit bg-(--secondary-colour) rounded-xl mx-0">
+                    {/* <h3 className="text-(--white) px-[18px] w-fit bg-(--black) rounded-xl mx-0">
                         Dates
                     </h3> */}
                     <DatePicker 

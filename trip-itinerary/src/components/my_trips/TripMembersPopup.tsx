@@ -106,7 +106,7 @@ export default function TripMembersPopup({ trip, members, onClose, onAddMember }
                         className={`ml-10 whitespace-nowrap ${
                             sendDisabled
                                 ? "bg-[#9a9a9a] border-[#9a9a9a] cursor-not-allowed"
-                                : "bg-(--primary-colour-alt) border-(--primary-colour-alt) cursor-pointer"
+                                : "bg-(--primary-colour-dark) border-(--primary-colour-dark) cursor-pointer"
                         }`}
                     >
                         {busyId === "username" ? "Adding..." : "Add"}
@@ -136,7 +136,7 @@ export default function TripMembersPopup({ trip, members, onClose, onAddMember }
                                     <button
                                         disabled={busyId !== null}
                                         onClick={() => handleQuickAdd(id)}
-                                        className="cursor-pointer bg-transparent px-3 py-[5px] text-(--primary-colour-alt) disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="cursor-pointer bg-transparent px-3 py-[5px] text-(--primary-colour-dark) disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         {busyId === id ? "Adding..." : "+ Add"}
                                     </button>

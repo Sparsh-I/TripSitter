@@ -110,7 +110,7 @@ export default function TripPreview({ tripDetails }: TripPreviewProps ) {
                         ⋯
                     </button>
                 </div>
-                <div className="w-fit rounded-md bg-(--background-colour) max-md:w-[225px]">
+                <div className="w-fit rounded-md bg-(--white) max-md:w-[225px]">
                     <img
                         src={tripDetails.photo ?? placeholder}
                         alt="placeholder"

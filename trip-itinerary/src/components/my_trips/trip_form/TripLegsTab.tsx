@@ -50,7 +50,7 @@ export default function TripLegsTab({ tripLegs, onUpdateLeg, onAddLeg, onUploadF
         <button
             disabled={adding}
             onClick={handleAdd}
-            className="border-[0.1em] p-1 w-full border-(--primary-colour-alt) bg-transparent text-black hover:bg-(--background-colour)"
+            className="border-[0.1em] p-1 w-full border-(--primary-colour-dark) bg-transparent text-black hover:bg-(--white)"
         >
             {adding ? "Adding..." : "+ Add Trip Leg"}
         </button>
@@ -78,7 +78,7 @@ export default function TripLegsTab({ tripLegs, onUpdateLeg, onAddLeg, onUploadF
                                     className={`w-full rounded-lg text-left h-10 py-0 px-2 truncate ${
                                         selected.legId === leg.legId
                                         ? "bg-[#595959] text-white"
-                                        : "!text-black bg-transparent hover:bg-(--background-colour-alt)"
+                                        : "!text-black bg-transparent hover:bg-(--white-alt)"
                                     }`}
                                     >
                                     {i + 1}. {leg.legTitle ?? leg.locationLabel}

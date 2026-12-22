@@ -55,7 +55,7 @@ export default function RenameTripPopup({ leg, onClose, onSave }: Props) {
                 <button disabled={saveDisabled} onClick={saveTitle} className={`${
                     saveDisabled
                         ? "bg-[#9a9a9a] border-[#9a9a9a] cursor-not-allowed"
-                        : "bg-(--primary-colour-alt) border-(--primary-colour-alt) cursor-pointer"}`}>
+                        : "bg-(--primary-colour-dark) border-(--primary-colour-dark) cursor-pointer"}`}>
                     {saving ? "Saving..." : "Save"}
                 </button>
             </div>

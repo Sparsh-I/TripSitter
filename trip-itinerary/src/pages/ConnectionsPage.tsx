@@ -94,9 +94,9 @@ export default function ConnectionsPage() {
     const CELL = "px-[5%] py-[1%] align-middle";
     
     const ACTION_BASE = "mx-[5px] cursor-pointer bg-transparent px-3 py-[5px]";
-    const ACTION_PLAIN = `${ACTION_BASE} text-(--primary-colour-alt)`;
-    const ACTION_GREEN = `${ACTION_BASE} border-2 border-(--custom-green) text-(--custom-green) hover:bg-(--custom-green) hover:text-(--background-colour)`;
-    const ACTION_RED = `${ACTION_BASE} border-2 border-(--custom-red) text-(--custom-red) hover:bg-(--custom-red) hover:text-(--background-colour)`;
+    const ACTION_PLAIN = `${ACTION_BASE} text-(--primary-colour-dark)`;
+    const ACTION_GREEN = `${ACTION_BASE} border-2 border-(--custom-green) text-(--custom-green) hover:bg-(--custom-green) hover:text-(--white)`;
+    const ACTION_RED = `${ACTION_BASE} border-2 border-(--custom-red) text-(--custom-red) hover:bg-(--custom-red) hover:text-(--white)`;
 
     const sendDisabled = otherUsername.trim() === "" || sending;
             
@@ -221,7 +221,7 @@ export default function ConnectionsPage() {
                                 onClick={handleSendRequest}
                                 className={`ml-10 whitespace-nowrap ${sendDisabled
                                     ? "bg-[#9a9a9a] border-[#9a9a9a] cursor-not-allowed"
-                                    : "bg-(--primary-colour-alt) border-(--primary-colour-alt) cursor-pointer"}`}
+                                    : "bg-(--primary-colour-dark) border-(--primary-colour-dark) cursor-pointer"}`}
                             >
                                 {sending ? "Sending..." : "Send Request"}
                             </button>

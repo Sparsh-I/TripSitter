@@ -110,7 +110,7 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd,
         <div>
             <div className="flex flex-row justify-between">
                 <div className="flex flex-col items-start gap-2 mb-7">
-                    <h3 className="text-(--secondary-colour-alt) text-left mt-5">Dates</h3>
+                    <h3 className="text-(--black-alt) text-left mt-5">Dates</h3>
                     <div>
                         <DatePicker
                             selected={range}
@@ -186,7 +186,7 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd,
                                         href={href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="mt-2 inline-block text-(--primary-colour-alt) hover:underline break-all"
+                                        className="mt-2 inline-block text-(--primary-colour-dark) hover:underline break-all"
                                     >
                                         {new URL(href).hostname}
                                     </a>
@@ -199,7 +199,7 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd,
                         );
                     })}
                     <button type="button"
-                            className="text-(--primary-colour-alt) bg-transparent hover:underline flex p-0"
+                            className="text-(--primary-colour-dark) bg-transparent hover:underline flex p-0"
                             onClick={addLink}>
                         + Add Link
                     </button>
@@ -216,7 +216,7 @@ export default function TripLegsDetails({ tripLeg, onChange, tripStart, tripEnd,
                                             href={d.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-(--primary-colour-alt) hover:underline break-all"
+                                            className="text-(--primary-colour-dark) hover:underline break-all"
                                         >
                                             {d.name ?? "File"}
                                         </a>

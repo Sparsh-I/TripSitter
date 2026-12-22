@@ -72,11 +72,11 @@ export default function MembersList({ trip }: MembersListProps) {
                 <button onClick={() => setShowPopup(true)}>+ Add Member</button>
             </div>
 
-            <ul className="w-[90%] [&_li]:odd:bg-(--background-colour) [&_li]:even:bg-white">
+            <ul className="w-[90%] [&_li]:odd:bg-(--white) [&_li]:even:bg-white">
                 <li className="flex items-center justify-between p-3">
                     <div className="flex items-center gap-2">
                         <span>{ConnUtils.displayName(profiles[trip.ownerId])}</span>
-                        <span className="shrink-0 rounded-full bg-(--primary-colour-alt2) px-2 py-0.5 text-xs">
+                        <span className="shrink-0 rounded-full bg-(--primary-colour-light) px-2 py-0.5 text-xs">
                             Admin
                         </span>
                     </div>
@@ -91,7 +91,7 @@ export default function MembersList({ trip }: MembersListProps) {
                     <li key={m.userId} className="flex items-center justify-between p-3">
                         <div className="flex items-center gap-2">
                             <span>{ConnUtils.displayName(profiles[m.userId])}</span>
-                            <span className="shrink-0 rounded-full bg-(--background-colour-alt) px-2 py-0.5 text-xs">
+                            <span className="shrink-0 rounded-full bg-(--white-alt) px-2 py-0.5 text-xs">
                                 {m.status === "pending" ? "Pending" : "Member"}
                             </span>
                         </div>

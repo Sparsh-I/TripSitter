@@ -90,7 +90,7 @@ export default function ProfilePage () {
             <NavLink
                 to="/home"
                 className="fixed top-7.5 left-7.5 z-10 flex w-15 h-10 items-center justify-center
-                        rounded-full !bg-(--primary-colour-alt) !text-(--background-colour)"
+                        rounded-full !bg-(--primary-colour-dark) !text-(--white)"
             >
                 ←
             </NavLink>

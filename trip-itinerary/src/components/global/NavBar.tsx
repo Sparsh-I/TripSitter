@@ -46,7 +46,7 @@ export default function NavBar() {
                                         className={({ isActive }) =>
                                             `text-[#1a1a1a] ${isActive ? "active-link" : ""}`}
                                     >
-                                        <p className="cursor-pointer hover:text-(--primary-colour-alt)">{label}</p>
+                                        <p className="cursor-pointer hover:text-(--primary-colour-dark)">{label}</p>
                                     </NavLink>
                                 </td>
                             ))}

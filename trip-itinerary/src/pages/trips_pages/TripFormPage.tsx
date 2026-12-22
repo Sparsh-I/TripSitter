@@ -235,7 +235,7 @@ export default function TripFormPage() {
                     className="bg-transparent text-2xl font-bold rounded-lg px-2 max-w-full
                                 border-2 border-transparent outline-none cursor-text
                                 hover:bg-white/70 hover:border-gray-300
-                                focus:bg-white focus:border-(--primary-colour-alt)"
+                                focus:bg-white focus:border-(--primary-colour-dark)"
 
                 />
                 <button className="rounded-full" onClick={() => navigate("/my-trips")}>Return to My Trips</button>
@@ -245,7 +245,7 @@ export default function TripFormPage() {
                 <TabButton active={activeTab === "Trip Legs"} tab onClick={() => openTab("Trip Legs")}>Trip Legs</TabButton>
                 <TabButton active={activeTab === "Members"} tab onClick={() => openTab("Members")}>Members</TabButton>
             </div>
-            <div className="border-t-5 border-(--primary-colour-alt)">
+            <div className="border-t-5 border-(--primary-colour-dark)">
                 <div className="m-10">
                     {activeTab === "General" && (
                         <div className="flex flex-col gap-7">
@@ -282,7 +282,7 @@ export default function TripFormPage() {
                             </div>
                             <div className="flex flex-row gap-20">
                                 <div className="flex flex-col">
-                                    <h3 className="text-(--secondary-colour-alt) text-left mt-5">Trip Type</h3>
+                                    <h3 className="text-(--black-alt) text-left mt-5">Trip Type</h3>
                                     <div className="relative isolate grid grid-flow-col auto-cols-fr rounded-full bg-(--primary-colour) p-1.5 w-60">
                                         {([
                                             [false, "Single Leg"],
@@ -318,7 +318,7 @@ export default function TripFormPage() {
                                 </div>
 
                                 <div className="flex flex-col">
-                                    <h3 className="text-(--secondary-colour-alt) text-left mt-5">Dates</h3>
+                                    <h3 className="text-(--black-alt) text-left mt-5">Dates</h3>
                                     <div className="flex">
                                         <DatePicker
                                             selected={range}
@@ -357,7 +357,7 @@ export default function TripFormPage() {
                         disabled={saveDisabled}
                         className={`${saveDisabled
                                     ? "bg-[#9a9a9a] border-[#9a9a9a] cursor-not-allowed"
-                                    : "bg-(--primary-colour-alt) border-(--primary-colour-alt) cursor-pointer"}`}
+                                    : "bg-(--primary-colour-dark) border-(--primary-colour-dark) cursor-pointer"}`}
                         onClick={save}
                     >
                         Save

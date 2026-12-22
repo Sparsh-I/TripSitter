@@ -44,7 +44,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
     return createPortal(
         <div
             className="fixed right-0 z-1005 flex h-full w-50 flex-col justify-between
-                        rounded-none bg-(--background-colour) py-7.5 text-right"
+                        rounded-none bg-(--white) py-7.5 text-right"
             onClick={(e) => e.stopPropagation()}
         >
             <ul className="list-none pr-5 pl-0">
@@ -55,7 +55,7 @@ export default function Sidebar({ onClose }: SidebarProps) {
                             onClick={onClose}
                             className={({ isActive }) => isActive ? "active-link" : ""}
                         >
-                            <h3 className="leading-[3] [.active-link_&]:underline [.active-link_&]:decoration-(--primary-colour-alt)">
+                            <h3 className="leading-[3] [.active-link_&]:underline [.active-link_&]:decoration-(--primary-colour-dark)">
                                 {label}
                             </h3>
                         </NavLink>

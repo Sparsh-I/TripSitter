@@ -158,17 +158,17 @@ export default function MyTripsPage() {
     }
 
     const ACTION_BASE = "mx-[5px] cursor-pointer bg-transparent px-3 py-[5px]";
-    const ACTION_GREEN = `${ACTION_BASE} border-2 border-(--custom-green) text-(--custom-green) hover:bg-(--custom-green) hover:text-(--background-colour)`;
-    const ACTION_RED = `${ACTION_BASE} border-2 border-(--custom-red) text-(--custom-red) hover:bg-(--custom-red) hover:text-(--background-colour)`;
+    const ACTION_GREEN = `${ACTION_BASE} border-2 border-(--custom-green) text-(--custom-green) hover:bg-(--custom-green) hover:text-(--white)`;
+    const ACTION_RED = `${ACTION_BASE} border-2 border-(--custom-red) text-(--custom-red) hover:bg-(--custom-red) hover:text-(--white)`;
 
     return (
-        <div className="min-h-screen flex flex-col bg-(--background-colour)">
+        <div className="min-h-screen flex flex-col bg-(--white)">
             <NavBar/>
             <main className="flex-1 pr-5 py-2">
                 <div className="page-content flex flex-row justify-between">
                     <div className="flex flex-col gap-5 w-[12%] mx-5">
                         <div className="align-start">
-                            <button className="bg-(--primary-colour) hover:bg-(--primary-colour-alt2) text-black" onClick={() => navigate("/my-trips/new")}>+ New</button>
+                            <button className="bg-(--accent-colour) text-white" onClick={() => navigate("/my-trips/new")}>+ New</button>
                         </div>
                         <div className="flex flex-col justify-between h-100">
                             {SIDEBAR_GROUPS.map((group, i) => (
@@ -181,7 +181,7 @@ export default function MyTripsPage() {
                                             <button
                                                 key={tab}
                                                 className={`w-full rounded-full text-left h-10 py-0 flex justify-between items-center
-                                                            ${activeTab === tab ? "bg-(--primary-colour-alt)" : "bg-transparent text-black hover:bg-(--primary-colour-alt2)"}`}
+                                                            ${activeTab === tab ? "bg-(--primary-colour-dark)" : "bg-transparent text-black hover:bg-(--primary-colour-light)"}`}
                                                 onClick={() => openTab(tab)}
                                             >
                                                 <span>{tab}</span>
@@ -225,7 +225,7 @@ export default function MyTripsPage() {
                             ) : (
                                 <ul className="w-[95%] overflow-y-auto">
                                     {invites.map(inv => (
-                                        <li key={inv.tripId} className="flex items-center justify-between p-3 odd:bg-(--background-colour)">
+                                        <li key={inv.tripId} className="flex items-center justify-between p-3 odd:bg-(--white)">
                                             <div className="text-left">
                                                 <strong>{inv.title}</strong>
                                                 <div className="text-[#909090] text-[0.8rem]">

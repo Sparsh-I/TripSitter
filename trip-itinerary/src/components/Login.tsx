@@ -34,14 +34,14 @@ export default function Login() {
                             max-md:bg-[url('/assets/images/starry-night.jpg')]
                             max-md:bg-center max-md:bg-cover"
             >
-                <h2 className="max-md:text-(--background-colour)">Your Plan, Your Adventure</h2>
+                <h2 className="max-md:text-(--white)">Your Plan, Your Adventure</h2>
                 {!isMobile && (
                     <p className="text-black">
                         Plan, manage, and log trips and follow your friends' journeys too.
                         Join TripSitter today completely for free.
                     </p>
                 )}
-                <h4 className="my-2.5 max-md:!text-(--background-colour)">
+                <h4 className="my-2.5 max-md:!text-(--white)">
                     Log in or sign up to continue
                 </h4>
                 {!sent ? (
@@ -63,11 +63,11 @@ export default function Login() {
                         {errorMsg && <p className="text-red">{errorMsg}</p>}
                     </form>
                     ) : (
-                    <p className="max-md:text-(--background-colour)">Check your email for a login link!</p>
+                    <p className="max-md:text-(--white)">Check your email for a login link!</p>
                 )}
             </div>
             {isMobile && (
-                <p className="text-(--secondary-colour) font-lg py-5 px-7.5">
+                <p className="text-(--black) font-lg py-5 px-7.5">
                     Plan, manage, and log trips and follow your friends' journeys too. 
                     Join TripSitter today completely for free.
                 </p>
