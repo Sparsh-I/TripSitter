@@ -93,10 +93,10 @@ export default function ConnectionsPage() {
     const ROW = "odd:bg-[#f2f2f2] even:bg-white";
     const CELL = "px-[5%] py-[1%] align-middle";
     
-    const ACTION_BASE = "mx-[5px] cursor-pointer bg-transparent px-3 py-[5px]";
+    const ACTION_BASE = "mx-[5px] cursor-pointer bg-transparent px-3";
     const ACTION_PLAIN = `${ACTION_BASE} text-(--primary-colour-dark)`;
-    const ACTION_GREEN = `${ACTION_BASE} border-2 border-(--custom-green) text-(--custom-green) hover:bg-(--custom-green) hover:text-(--white)`;
-    const ACTION_RED = `${ACTION_BASE} border-2 border-(--custom-red) text-(--custom-red) hover:bg-(--custom-red) hover:text-(--white)`;
+    const ACTION_GREEN = `${ACTION_BASE} py-[5px] border-2 border-(--custom-green) text-(--custom-green) hover:bg-(--custom-green) hover:text-(--white)`;
+    const ACTION_RED = `${ACTION_BASE} py-[5px] border-2 border-(--custom-red) text-(--custom-red) hover:bg-(--custom-red) hover:text-(--white)`;
 
     const sendDisabled = otherUsername.trim() === "" || sending;
             

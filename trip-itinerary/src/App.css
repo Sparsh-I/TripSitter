@@ -14,11 +14,11 @@
 :root {
   --font: 'Space Grotesk', sans-serif;
   /* colour palette */
-  --primary-colour: #98c1d9;
+  --primary-colour: #80a0ff /* #98c1d9 */;
   --accent-colour: #ee6c4d;
 
-  --primary-colour-light: #e0fbfc;
-  --primary-colour-dark: #3d5a80;
+  --primary-colour-light: #88bfff /* #e0fbfc */;
+  --primary-colour-dark: #7385fa /* #3d5a80 */;
 
   --black: #252525;
   --black-alt: #3c3c3c;
